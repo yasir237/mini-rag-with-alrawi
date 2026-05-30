@@ -220,3 +220,56 @@ Adım adım rehber ver:
 ### Commit
 Her değişlikten sonra commit etmeyi unutma
 
+# FastAPI
+
+FastAPI, Python ile web uygulamaları geliştirmek için kullanılan en popüler web framework'lerinden biridir. Mimari yapısı sayesinde yazılımcıyı belirli bir standartta kod yazmaya zorlar, bu da kodun daha düzenli ve sürdürülebilir olmasını sağlar.
+
+FastAPI ile birlikte web sunucusu olarak uvicorn kullanılması gerek. FastAPI uygulamanın kendisini (framework) oluştururken, uvicorn bu uygulamanın belirli bir port üzerinden yayına alınmasını ve istekleri karşılamasını sağlar.
+
+## Gereksinimlerie yazmak
+Bu yüzden biz `requirements.txt` dosyasına bunları yazacağız:
+
+```txt
+fastapi
+uvicorn[standard]
+
+```
+
+requirements.txt dosyasının son satırı boş bırakılması önerilir çünkü yeni bir ekleme yaptığında bırakılmazsa enter olarak tıklandığında bu satırda bir değişiklik yapıldğını kayıt edilcek.
+
+Ama bu şekilde yazmak profisyonel bir iş olmadığını gösteriyor. her zaman kütüphanenin yanında hangi versiyon kullandığını yazman önerilir.
+
+Bir kütüphanenin son verisyonunu öğrenmek için google'e pypi yazmak yeterli örneğin:
+```txt
+fastapi pypi
+```
+
+Bir de python-multipart paketi, projenin ilerleyen aşamalarında ihtiyaç duyulacak dosya yükleme (file upload) işlemleri için gerekli o yüzden onu da requirements.txt dosyasına yazalım.
+
+Yeni dosyamız bu şekilde olur
+
+```txt
+fastapi==0.136.3
+uvicorn[standard]==0.48.0
+python-multipart==0.0.29
+
+```
+
+### Gereksinimleri İndirmek
+WSL Terminali kullanacağız fakat uzun başlığı bazılarımızı rahatsız edecek ondan dolayı bu aşağıdaki komutu kullanarak aynı satırda başlamayacak. Arık yeni satır olarak yazmaya başlayacak:
+
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$"
+```
+
+Ortam aktif olduğunundan emin ol sonra requiremenets.txt dosyasına yazdığımız kütüphaneleri indirmek için aşağıdaki komutu çalıştır:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Commit
+Her zaman commit atmayı unutmayınnnn.
+
+# assets Klasörü
+Ben onu ihtiyaç duydum medyaları oraya kayıedecğim ancak githuba atılmasını istemiyorum bu yüzden boş bir dosya oluşturup adını `.gitkeep` verdiğimde githuba atılmaz

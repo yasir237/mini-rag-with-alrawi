@@ -182,3 +182,15 @@ Arık projenin yapısını VS Code'dan kurmaya başlayacağız.
 [](rehber_photo\branch_olustur.png)
 
 main'e tıklarayak yeni branch oluşturalım, ben `tut-001` adını vereceğim
+
+hata verirse önce normal push yapın ondan sonra yeni branch oluşturun
+
+Aşağıdaki linkte github'a ait yaygın bir project. biz python .gitignore dosyasını kopyalayıp projemize yapıştıralım
+
+[](https://github.com/github/gitignore)
+
+## LICANSE Dosyası
+yapay zeka araçlarını kullanrak kendine bir lisans dosyası oluştur oraya yapıştır. ben apache lisansını kullandım ve projene `LICENSE` adı alan dosya oluştur ve içine yapıştır.
+
+## Commit
+Her düzeltmeden sonra commit etmeyi unutma github depon düzenli olsun diye

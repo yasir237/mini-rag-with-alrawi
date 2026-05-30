@@ -194,3 +194,29 @@ yapay zeka araçlarını kullanrak kendine bir lisans dosyası oluştur oraya ya
 
 ## Commit
 Her düzeltmeden sonra commit etmeyi unutma github depon düzenli olsun diye
+
+## README.md Dosyası
+
+README, projeyi ilk kez açan kişinin kapısıdır. Sadece proje adı yetmez — okuyan biri sana sormadan projeyi ayağa kaldırabilmeli.
+
+**Kendini şu kişinin yerine koy:** Konuya hiç hakim olmayan bir yazılımcı repoyu clone'ladı, şimdi ne yapacağını bilmiyor.
+
+README'de mutlaka olması gerekenler:
+
+### Gereksinimler (Prerequisites)
+Sistemde ne kurulu olmalı, net yaz:
+- Python sürümü (ör. **3.11**)
+- Miniconda / Git
+- WSL (Linux ortamı kullanıyorsan)
+- OpenAI API key (ileride lazım olacak)
+
+### Kurulum Adımları
+Adım adım rehber ver:
+1. Repoyu clone et
+2. Miniconda ortamı oluştur → `conda create -n mini-rag-app python=3.11`
+3. Ortamı aktifleştir → `conda activate mini-rag-app`
+4. Bağımlılıkları kur (ileride `requirements.txt` veya `pyproject.toml` eklenecek)
+
+### Commit
+Her değişlikten sonra commit etmeyi unutma
+

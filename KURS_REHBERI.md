@@ -296,9 +296,98 @@ API key, uygulama adı, sürüm gibi ayarları kodun içine yazmak yerine .env d
 Unutma: .env = senin gizli dosyan (GitHub'a asla). .env.example = herkese açık şablon.
 
 
+# Yeni branch
+bu sefer `new branch from tut-001` seçeneğini seçerek yeni branch oluşturalım
+
+# main.py Dosyası
+İlk kod dosyamız olarak `main.py` dosyamızı oluşturalım
+
+Normal yazdığımız bir fonkisyon düşünün, onu dışarıdan milletin erişmesini istiyorum bu yüzden biz fastapi kullanacağız
 
 
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
 
 
+@app.get("/welcome")
+def welcome():
+    return {"message": "Welcome to mini-rag"}
+```
+
+Yukarıdaki metni yazdıktan sonra biz bir welcome fonkiyonu yazmış oluyoruz ve onu çalıştırmak için terminalde `python main.py` yazmıyoruz artık. Biz uvicorn kütüphanesini indirdiğimizi hatırlayalım. ondan dolayı aşağıdaki komutu çalıştıralım
+```bash
+uvicorn main:app
+```
+
+Verdiği linki alıp tarayıcıda çalıştıralım ancak linkten sonra `/welcome` eklemeyi unutmayalım
+
+```txt
+http://127.0.0.1:8000
+```
 
 
+Otomatik API dokümantasyonu:
+```bash
+http://127.0.0.1:8000/docs
+```
+
+Biz genelde tarayıcı kullanmayı pek sevmeyiz bu yüzden `postman` kullanıyoruz.
+
+indirin kurun kolay zor değil ve başlayalım:
+
+# Postman
+
+Yeni collection oluştur
+adını `mini-rag-app` yap
+
+Değişkenlere yeni bri değişken ekle ve adı `api` yap değeri ise, bizim aldığımız link olsun yani `http://127.0.0.1:8000`
+
+Yeni bir request oluştur ve url yerine şunu yaz `{{api}}/welcome` böylece aşağıdaki sonucu göreceksin
+```json
+{
+    "message": "Welcome to mini-rag"
+}
+```
+
+
+## Uvicorn Komutunu Optimize Etme
+
+### --reload (otomatik yenileme)
+Kodda değişiklik yaptığında sunucuyu kapatıp tekrar açmana gerek kalmaz. Uvicorn değişikliği algılar ve kendini yeniden başlatır.
+
+```bash
+uvicorn main:app --reload
+```
+
+### --host ve --port (dış erişim + port)
+Varsayılan olarak sunucu sadece senin bilgisayarından (`127.0.0.1`) erişilebilir. Dışarıdan (aynı ağdaki başka cihaz veya WSL dışı) erişim için:
+
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 5000
+```
+
+| Parametre | Ne işe yarar? |
+|-----------|---------------|
+| `--reload` | Kod değişince otomatik yeniden başlat |
+| `--host 0.0.0.0` | Tüm ağ arayüzlerinden erişime aç |
+| `--port 5000` | Portu 8000 yerine 5000 yap |
+
+Postman'deki `api` değişkenini de buna göre güncelle:
+```txt
+http://127.0.0.1:5000
+```
+
+### Postman ile test
+1. Collection'daki request'i aç (`{{api}}/welcome`)
+2. **Send**'e bas
+3. Aynı JSON cevabını görmelisin
+
+### Postman Collection'ı paylaşmak
+Collection'ı export et → projeye ekle → README'de "Postman ile test" diye belirt. Başka biri import edip direkt deneyebilir.
+
+### Commit
+Her şey çalışıyorsa commit atmayı unutma.
+
+**Sonraki video:** Route'ları daha gelişmiş bir yapıda (ayrı dosyalar / klasörler) oluşturacağız.

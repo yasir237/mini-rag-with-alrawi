@@ -273,3 +273,32 @@ Her zaman commit atmayı unutmayınnnn.
 
 # assets Klasörü
 Ben onu ihtiyaç duydum medyaları oraya kayıedecğim ancak githuba atılmasını istemiyorum bu yüzden boş bir dosya oluşturup adını `.gitkeep` verdiğimde githuba atılmaz
+
+
+# .env Dosyası
+## Ne işe yarar?
+API key, uygulama adı, sürüm gibi ayarları kodun içine yazmak yerine .env dosyasında tutarsın.
+
+### Neden?
+
+- Local / production / farklı geliştiriciler — her ortamın kendi değerleri olabilir
+- Güvenlik — API key gibi gizli bilgiler repoya gitmemeli → .gitignore'a .env ekle
+
+## .env.example ne?
+Şablon dosya. Hangi değişkenler lazım gösterir, gerçek key'leri içermez. Repoya gider.
+
+## Akış:
+
+1. .env.example → .env olarak kopyala
+2. .env içine kendi değerlerini yaz (ör. OPENAI_API_KEY=...)
+3. README'de bu adımı anlat — klonlayan biri sormadan kurabilsin
+
+Unutma: .env = senin gizli dosyan (GitHub'a asla). .env.example = herkese açık şablon.
+
+
+
+
+
+
+
+

@@ -21,3 +21,25 @@ conda create -n mini-rag-app python=3.11
 ```bash
 conda activate mini-rag-app
 ```
+
+### (Optional) Setup your command line interface for better readability
+
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
+```
+
+## Installation
+
+### Install the required packages
+
+```bash
+pip install -r requirements.txt
+```
+
+### Setup the environment variables
+
+Copy `.env.example` to `.env` and fill in your values:
+
+```bash
+cp .env.example .env
+```

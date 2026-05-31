@@ -391,3 +391,79 @@ Collection'ı export et → projeye ekle → README'de "Postman ile test" diye b
 Her şey çalışıyorsa commit atmayı unutma.
 
 **Sonraki video:** Route'ları daha gelişmiş bir yapıda (ayrı dosyalar / klasörler) oluşturacağız.
+
+# Routes
+main.py dosyası olabildiğince basit olması gerek bundan dolayı biz genelde route'ları ayrı bir dosyada tutuyoruz.
+
+`routes` diye bir klasör oluşturup içinde route'larımızı yazacağız.
+
+## __init__.py
+
+Klasör içinde birden fazla `.py` dosyası olduğunda Python'un o dizini **modül / paket** olarak tanıması için `__init__.py` dosyası eklenir.
+
+```
+routes/
+├── __init__.py
+└── ...
+```
+
+**İçerik:** Şimdilik **boş bırakman yeterli**. Python dizini paket olarak görür.
+
+**Neden?** `routes` klasörünü düzenli ve kurallara uygun tutmak için best practice. İleride bu dosyaya ortak import'lar da eklenebilir.
+
+**Yapman gereken:**
+1. `routes` klasörünü oluştur
+2. İçine boş bir `__init__.py` dosyası ekle
+
+
+## Base.py
+default olan routeleri base dosyasında tanımlamak için base.py dosyasını oluşturduk
+
+### (/) url
+boş bir url olarak tanımlamamız gerek, bu default ilk açıldığında çalışıcaktık. test eden kişi örneğin buna istek attığında eğer bir dönüş gelmezse bu sunucu çalışmıyormuş veya bir sorunun olduğunu anlamasına yardımcı olucaktır
+
+```py
+from fastapi import FastAPI, APIRouter
+
+base_router = APIRouter()
+
+
+@base_router.get("/")
+def welcome():
+    return {"message": "Welcome to mini-rag"}
+```
+
+Bu şekilde yazdıktan sonra main.py dosyasında base dosyasındaki routeleri çalıştır dememiz gerek bu yüzden bu şekilde yapmamız gerek:
+
+APIRouter güzel özelliklerinden biri olan da prefix yani bazen tüm urllarda route isiminden önce bir kelime bir şey yazılması istenir ondan dolayı bunu kullanıyoruz. önrğin ben bu şekilde yapmak isityorum
+
+```py
+base_router = APIRouter(
+    prefix="/api/v1",
+)
+```
+
+Artık postman içinde sadece `{{api}}/` yazmak yeterli olmaz. bu şekilde yazılması gerek `{{api}}/api/v1/`
+
+Bazen de etiket eklemek faydalı olur önreğin bu tüm routeleri machine learning etiketin altında olabilir vs. bu yüzden bu şekilde yapabilirim
+
+```py
+base_router = APIRouter(
+    prefix="/api/v1",
+    tags=["api_v1"],
+)
+```
+
+Şimdi örnek olarak .env dosyasında yazdığımız değişkenleri kullanıcıya yazdıralım
+
+Bunu yapmak için `python-dotenv` kütüphanesini kullanacağız bu yüzden önce requirements.txt dosyasına yazalım ondan sonra indirip kullanalım
+
+terminalde ctrl c ile durdurup tekrar install edelim
+
+base.py dosyasına dönelim ve önce onu çağralım
+
+sonra bizim dosya adımızı yazalım yani .env ancak biz tüm routelerden erişmek istediğimiz için onu main.py dosyasında yazmak daha mantıklı olucaktır aynı zamanda biz onu tüm routelerden erişmek istediğimiz için örneğin from routes import base satırından önce yazmamız gerek.
+
+Sonra base dosyasında örneğin app name istiyoruz hemen os kütüphanesini kullanarak ona erişebiliriz artık.
+
+fonkisyon sadece def olarak tanımlamayıp yanında async eklersek eş zamanlı çalışabilir hale getirebiliriz
